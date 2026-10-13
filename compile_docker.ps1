@@ -1,0 +1,15 @@
+docker -v
+if (!$?) {
+    Write-Error "Docker not installed.";
+    Write-Output "Install Docker at https://www.docker.com/";
+}
+
+#check for TWiLightMenu image
+docker image inspect twilightmenu >$null 2>&1 
+
+if (!$?) {
+    # build the image if it doesn't exist.
+    docker build -t twilightmenu --label twilightmenu ./
+}
+
+docker run --rm -t -i -v "$pwd\:/data" twilightmenu make @args
