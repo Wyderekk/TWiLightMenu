@@ -120,6 +120,16 @@ private:
 	bool _playStartupJingle;
 	int _startupJingleDelayAdjust;
 	u16 _progressBarColor;
+	// Loading screen: a negative position keeps the stock layout
+	int _loadingTextY = 88;
+	int _progressIconRenderX = -1;
+	int _progressIconRenderY = -1;
+	int _progressBarRenderX = -1;
+	int _progressBarRenderY = -1;
+	int _progressBarWidth = 192;
+	int _progressBarHeight = 5;
+	bool _progressBarRound = false;
+	int _progressBarBackColor = -1;
 
 	u16 _fontPalette1;
 	u16 _fontPalette2;
@@ -266,6 +276,15 @@ public:
 	bool playStartupJingle() const { return _playStartupJingle; }
 	int startupJingleDelayAdjust() const { return _startupJingleDelayAdjust; }
 	u16 progressBarColor() const { return _progressBarColor; }
+	int loadingTextY() const { return _loadingTextY; }
+	int progressIconRenderX() const { return _progressIconRenderX; }
+	int progressIconRenderY() const { return _progressIconRenderY; }
+	int progressBarRenderX() const { return _progressBarRenderX; }
+	int progressBarRenderY() const { return _progressBarRenderY; }
+	int progressBarWidth() const { return _progressBarWidth; }
+	int progressBarHeight() const { return _progressBarHeight; }
+	bool progressBarRound() const { return _progressBarRound; }
+	int progressBarBackColor() const { return _progressBarBackColor; }
 
 	u16 fontPalette1() const { return _fontPalette1; }
 	u16 fontPalette2() const { return _fontPalette2; }

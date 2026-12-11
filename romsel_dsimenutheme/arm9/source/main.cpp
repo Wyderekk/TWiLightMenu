@@ -900,7 +900,7 @@ void createSaveFile(const char* savePath, const bool isHomebrew, const char* gam
 			tex().clearTopScreen();
 		}
 		clearText();
-		printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : 88), (orgsavesize == 0) ? STR_CREATING_SAVE : STR_EXPANDING_SAVE, Alignment::center);
+		printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : tc().loadingTextY()), (orgsavesize == 0) ? STR_CREATING_SAVE : STR_EXPANDING_SAVE, Alignment::center);
 		updateText(false);
 
 		if (ms().theme != TWLSettings::EThemeSaturn && ms().theme != TWLSettings::EThemeHBL) {
@@ -926,7 +926,7 @@ void createSaveFile(const char* savePath, const bool isHomebrew, const char* gam
 		}
 		showProgressIcon = false;
 		clearText();
-		printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : 88), (orgsavesize == 0) ? STR_SAVE_CREATED : STR_SAVE_EXPANDED, Alignment::center);
+		printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : tc().loadingTextY()), (orgsavesize == 0) ? STR_SAVE_CREATED : STR_SAVE_EXPANDED, Alignment::center);
 		updateText(false);
 		for (int i = 0; i < 30; i++) {
 			swiWaitForVBlank();
@@ -1141,7 +1141,7 @@ static void gbaNativeStart(void)
 		tex().clearTopScreen();
 	}
 	if (*(u16*)(0x020000C0) == 0x5A45) {
-		printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : 88), STR_PLEASE_WAIT, Alignment::center);
+		printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : tc().loadingTextY()), STR_PLEASE_WAIT, Alignment::center);
 		updateText(false);
 	}
 
@@ -1162,7 +1162,7 @@ static void gbaNativeProgress(int barLength)
 static void gbaNativeCopying(void)
 {
 	clearText();
-	printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : 88), STR_NOW_LOADING, Alignment::center);
+	printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : tc().loadingTextY()), STR_NOW_LOADING, Alignment::center);
 	updateText(false);
 }
 
@@ -1379,7 +1379,7 @@ int dsiMenuTheme(void) {
 	 || (access(ms().dsiWarePrvPath.c_str(), F_OK) == 0 && access("sd:/_nds/TWiLightMenu/tempDSiWare.prv", F_OK) == 0)
 	 || (access(ms().dsiWareBnrPath.c_str(), F_OK) == 0 && access("sd:/_nds/TWiLightMenu/tempDSiWare.bnr", F_OK) == 0))) {
 		fadeType = true; // Fade in from white
-		printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : 88), STR_NOW_COPYING_DATA, Alignment::center);
+		printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : tc().loadingTextY()), STR_NOW_COPYING_DATA, Alignment::center);
 		printSmall(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 96 : 104), STR_DONOT_TURNOFF_POWER, Alignment::center);
 		updateText(false);
 		for (int i = 0; i < 30; i++) {
@@ -1572,7 +1572,7 @@ int dsiMenuTheme(void) {
 							tex().clearTopScreen();
 						}
 						clearText();
-						printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : 88), STR_CREATING_SAVE, Alignment::center);
+						printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : tc().loadingTextY()), STR_CREATING_SAVE, Alignment::center);
 						updateText(false);
 						if (ms().theme != TWLSettings::EThemeSaturn && !fadeType) {
 							fadeType = true; // Fade in from white
@@ -1596,7 +1596,7 @@ int dsiMenuTheme(void) {
 						}
 						showProgressIcon = false;
 						clearText();
-						printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : 88), STR_SAVE_CREATED, Alignment::center);
+						printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : tc().loadingTextY()), STR_SAVE_CREATED, Alignment::center);
 						updateText(false);
 						for (int i = 0; i < 60; i++) {
 							swiWaitForVBlank();
@@ -1616,7 +1616,7 @@ int dsiMenuTheme(void) {
 							tex().clearTopScreen();
 						}
 						clearText();
-						printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : 88), STR_CREATING_PUBLIC_SAVE, Alignment::center);
+						printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : tc().loadingTextY()), STR_CREATING_PUBLIC_SAVE, Alignment::center);
 						updateText(false);
 						if (ms().theme != TWLSettings::EThemeSaturn && !fadeType) {
 							fadeType = true; // Fade in from white
@@ -1625,7 +1625,7 @@ int dsiMenuTheme(void) {
 						createDSiWareSave(ms().dsiWarePubPath.c_str(), NDSHeader.pubSavSize);
 						showProgressIcon = false;
 						clearText();
-						printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : 88), STR_PUBLIC_SAVE_CREATED, Alignment::center);
+						printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : tc().loadingTextY()), STR_PUBLIC_SAVE_CREATED, Alignment::center);
 						updateText(false);
 						for (int i = 0; i < 60; i++) {
 							swiWaitForVBlank();
@@ -1645,7 +1645,7 @@ int dsiMenuTheme(void) {
 							tex().clearTopScreen();
 						}
 						clearText();
-						printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : 88), STR_CREATING_PRIVATE_SAVE, Alignment::center);
+						printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : tc().loadingTextY()), STR_CREATING_PRIVATE_SAVE, Alignment::center);
 						updateText(false);
 						if (ms().theme != TWLSettings::EThemeSaturn && !fadeType) {
 							fadeType = true; // Fade in from white
@@ -1654,7 +1654,7 @@ int dsiMenuTheme(void) {
 						createDSiWareSave(ms().dsiWarePrvPath.c_str(), NDSHeader.prvSavSize);
 						showProgressIcon = false;
 						clearText();
-						printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : 88), STR_PRIVATE_SAVE_CREATED, Alignment::center);
+						printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : tc().loadingTextY()), STR_PRIVATE_SAVE_CREATED, Alignment::center);
 						updateText(false);
 						for (int i = 0; i < 60; i++) {
 							swiWaitForVBlank();
@@ -1675,7 +1675,7 @@ int dsiMenuTheme(void) {
 						tex().clearTopScreen();
 					}
 					clearText();
-					printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : 88), STR_CREATING_BANNER_SAVE, Alignment::center);
+					printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : tc().loadingTextY()), STR_CREATING_BANNER_SAVE, Alignment::center);
 					updateText(false);
 					if (ms().theme != TWLSettings::EThemeSaturn && !fadeType) {
 						fadeType = true; // Fade in from white
@@ -1692,7 +1692,7 @@ int dsiMenuTheme(void) {
 					}
 					showProgressIcon = false;
 					clearText();
-					printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : 88), STR_BANNER_SAVE_CREATED, Alignment::center);
+					printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : tc().loadingTextY()), STR_BANNER_SAVE_CREATED, Alignment::center);
 					updateText(false);
 					for (int i = 0; i < 60; i++) {
 						swiWaitForVBlank();
@@ -1714,7 +1714,7 @@ int dsiMenuTheme(void) {
 						tex().clearTopScreen();
 					}
 					clearText();
-					printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : 88), STR_NOW_COPYING_DATA, Alignment::center);
+					printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : tc().loadingTextY()), STR_NOW_COPYING_DATA, Alignment::center);
 					printSmall(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 96 : 104), STR_DONOT_TURNOFF_POWER, Alignment::center);
 					updateText(false);
 					if (ms().theme != TWLSettings::EThemeSaturn) {

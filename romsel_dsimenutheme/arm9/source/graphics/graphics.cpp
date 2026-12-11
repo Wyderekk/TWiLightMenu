@@ -338,6 +338,47 @@ void drawDbox() {
 
 void reloadDboxPalette() { tex().reloadPalDialogBox(); }
 
+// One bar of the loading screen, inclusive pixel box; round ends trim each row like a capsule
+static void drawBarShape(int x, int y, int w, int h, u16 color, bool round) {
+	if (w <= 0 || h <= 0) return;
+	if (!round || h < 3) {
+		glBoxFilled(x, y, x + w - 1, y + h - 1, color);
+		return;
+	}
+	const int r2 = h * h; // (2r)^2, rows measured at their centres in half pixels
+	for (int row = 0; row < h; row++) {
+		const int dy = 2 * row + 1 - h;
+		int inset = 0;
+		while (inset < h / 2 && (h - 2 * inset - 1) * (h - 2 * inset - 1) + dy * dy > r2) {
+			inset++;
+		}
+		if (w - 2 * inset > 0) {
+			glBoxFilled(x + inset, y + row, x + w - 1 - inset, y + row, color);
+		}
+	}
+}
+
+static void drawThemedProgressBar(void) {
+	const int w = tc().progressBarWidth();
+	const int h = tc().progressBarHeight();
+	const int x = ms().rtl() ? 256 - tc().progressBarRenderX() - w : tc().progressBarRenderX();
+	const int y = tc().progressBarRenderY();
+	extern int getFavoriteColor(void);
+	u16 fillColor = tc().progressBarUserPalette() ? progressBarColors[getFavoriteColor()] : tc().progressBarColor();
+	u16 backColor = tc().progressBarBackColor() >= 0 ? (u16)tc().progressBarBackColor()
+		: (tc().darkLoading() ? RGB15(6, 6, 6) : RGB15(23, 23, 23));
+	if (colorTable) {
+		fillColor = colorTable[fillColor % 0x8000];
+		backColor = colorTable[backColor % 0x8000];
+	}
+	drawBarShape(x, y, w, h, backColor, tc().progressBarRound());
+	int length = progressBarLength > 192 ? 192 : progressBarLength;
+	if (length <= 0) return;
+	int filled = length * w / 192;
+	if (tc().progressBarRound() && filled < h) filled = h;
+	drawBarShape(ms().rtl() ? x + w - filled : x, y, filled, h, fillColor, tc().progressBarRound());
+}
+
 u8 *rotatingCubesLocation = (u8*)NULL;
 
 void frameRateHandler(void) {
@@ -1589,11 +1630,27 @@ void vBlankHandler() {
 			u16 fillColor = tc().darkLoading() ? RGB15(0, 0, 0) : RGB15(31, 31, 31);
 			if (colorTable) fillColor = colorTable[fillColor % 0x8000];
 			glBoxFilled(0, 0, 256, 192, fillColor);
+			if (const glImage *loading = tex().loadingImage()) {
+				for (int y = 0; y < 192 / 16; y++) {
+					for (int x = 0; x < 256 / 16; x++) {
+						glSprite(x * 16, y * 16, GL_FLIP_NONE, &loading[y * 16 + x]);
+					}
+				}
+			}
 		}
 		if (showProgressIcon && ms().theme != TWLSettings::EThemeSaturn) {
-			glSprite(ms().rtl() ? 16 : 224, 152, GL_FLIP_NONE, &tex().progressImage()[progressAnimNum]);
+			const int frame = tex().progressFrameSize();
+			int iconX = ms().rtl() ? 16 : 256 - 16 - frame;
+			int iconY = 152;
+			if (whiteScreen && tc().progressIconRenderX() >= 0) {
+				iconX = ms().rtl() ? 256 - tc().progressIconRenderX() - frame : tc().progressIconRenderX();
+				iconY = tc().progressIconRenderY();
+			}
+			glSprite(iconX, iconY, GL_FLIP_NONE, &tex().progressImage()[progressAnimNum]);
 		}
-		if (showProgressBar) {
+		if (showProgressBar && whiteScreen && tc().progressBarRenderX() >= 0 && ms().theme != TWLSettings::EThemeSaturn) {
+			drawThemedProgressBar();
+		} else if (showProgressBar) {
 			if (progressBarLength > 192) progressBarLength = 192;
 			int barXpos = ms().rtl() ? 256 - 19 : 19;
 			int barYpos = 157;

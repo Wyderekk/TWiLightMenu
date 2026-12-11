@@ -180,6 +180,15 @@ void ThemeConfig::loadConfig() {
 	_playStartupJingle = getInt(themeConfig, "PlayStartupJingle", _playStartupJingle);
 	_startupJingleDelayAdjust = getInt(themeConfig, "StartupJingleDelayAdjust", _startupJingleDelayAdjust);
 	_progressBarColor = getInt(themeConfig, "ProgressBarColor", _progressBarColor);
+	_loadingTextY = getInt(themeConfig, "LoadingTextY", _loadingTextY);
+	_progressIconRenderX = getInt(themeConfig, "ProgressIconRenderX", _progressIconRenderX);
+	_progressIconRenderY = getInt(themeConfig, "ProgressIconRenderY", _progressIconRenderY);
+	_progressBarRenderX = getInt(themeConfig, "ProgressBarRenderX", _progressBarRenderX);
+	_progressBarRenderY = getInt(themeConfig, "ProgressBarRenderY", _progressBarRenderY);
+	_progressBarWidth = getInt(themeConfig, "ProgressBarWidth", _progressBarWidth);
+	_progressBarHeight = getInt(themeConfig, "ProgressBarHeight", _progressBarHeight);
+	_progressBarRound = getInt(themeConfig, "ProgressBarRound", _progressBarRound);
+	_progressBarBackColor = getInt(themeConfig, "ProgressBarBackColor", _progressBarBackColor);
 
 	_fontPalette1 = getInt(themeConfig, "FontPalette1", _fontPalette1);
 	_fontPalette2 = getInt(themeConfig, "FontPalette2", _fontPalette2);

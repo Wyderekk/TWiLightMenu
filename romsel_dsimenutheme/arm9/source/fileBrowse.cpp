@@ -477,7 +477,7 @@ void displayNowLoading(void) {
 	displayGameIcons = false;
 	fadeType = true; // Fade in from white
 	std::string msg;
-	printLarge(false, 0, 88, STR_NOW_LOADING, Alignment::center);
+	printLarge(false, 0, tc().loadingTextY(), STR_NOW_LOADING, Alignment::center);
 	if (!sys().isRegularDS()) {
 		if (ms().theme == TWLSettings::EThemeSaturn) {
 			printSmall(false, 0, 20 + smallFontHeight(), ms().secondaryDevice ? STR_LOCATION_SLOT_1 : (ms().showMicroSd ? STR_LOCATION_MICRO_SD : STR_LOCATION_SD), Alignment::center);
@@ -1299,7 +1299,7 @@ void launchInternetBrowser(const vector<DirEntry>& dirContents) {
 					tex().clearTopScreen();
 				}
 				clearText();
-				printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : 88), STR_CREATING_PUBLIC_SAVE, Alignment::center);
+				printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : tc().loadingTextY()), STR_CREATING_PUBLIC_SAVE, Alignment::center);
 				updateText(false);
 				if (ms().theme != TWLSettings::EThemeSaturn && !fadeType) {
 					fadeType = true; // Fade in from white
@@ -1308,7 +1308,7 @@ void launchInternetBrowser(const vector<DirEntry>& dirContents) {
 				createDSiWareSave(savepathPub.c_str(), NDSHeader.pubSavSize);
 				showProgressIcon = false;
 				clearText();
-				printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : 88), STR_PUBLIC_SAVE_CREATED, Alignment::center);
+				printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : tc().loadingTextY()), STR_PUBLIC_SAVE_CREATED, Alignment::center);
 				updateText(false);
 				for (int i = 0; i < 60; i++) {
 					swiWaitForVBlank();
@@ -1328,7 +1328,7 @@ void launchInternetBrowser(const vector<DirEntry>& dirContents) {
 					tex().clearTopScreen();
 				}
 				clearText();
-				printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : 88), STR_CREATING_PRIVATE_SAVE, Alignment::center);
+				printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 80 : tc().loadingTextY()), STR_CREATING_PRIVATE_SAVE, Alignment::center);
 				updateText(false);
 				if (ms().theme != TWLSettings::EThemeSaturn && !fadeType) {
 					fadeType = true; // Fade in from white
@@ -1337,7 +1337,7 @@ void launchInternetBrowser(const vector<DirEntry>& dirContents) {
 				createDSiWareSave(savepathPrv.c_str(), NDSHeader.prvSavSize);
 				showProgressIcon = false;
 				clearText();
-				printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : 88), STR_PRIVATE_SAVE_CREATED, Alignment::center);
+				printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : tc().loadingTextY()), STR_PRIVATE_SAVE_CREATED, Alignment::center);
 				updateText(false);
 				for (int i = 0; i < 60; i++) {
 					swiWaitForVBlank();
@@ -4293,7 +4293,7 @@ std::string browseForFile(const std::vector<std::string_view> extensionList) {
 								swiWaitForVBlank();
 							}
 							clearText();
-							printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 72 : 88), STR_NOW_SAVING, Alignment::center);
+							printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 72 : tc().loadingTextY()), STR_NOW_SAVING, Alignment::center);
 							updateText(false);
 							if (ms().theme == TWLSettings::EThemeHBL) {
 								displayGameIcons = false;

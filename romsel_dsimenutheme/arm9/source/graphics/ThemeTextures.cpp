@@ -111,11 +111,17 @@ void ThemeTextures::loadBubbleImage(const Texture &tex, int sprW, int sprH) {
 
 void ThemeTextures::loadProgressImage(const Texture &tex) {
 	// todo: 9 palette
-	_progressImage = std::move(loadTexture(&progressTexID, tex, (16 / 16) * (128 / 16), 16, 16, GL_RGB16));
+	// Eight square frames stacked in one column: 16x128 by default, 32x256 for a larger spinner
+	_progressFrameSize = (tex.texWidth() == 32 && tex.texHeight() >= 256) ? 32 : 16;
+	_progressImage = std::move(loadTexture(&progressTexID, tex, 8, _progressFrameSize, _progressFrameSize, GL_RGB16));
 }
 
 void ThemeTextures::loadDialogboxImage(const Texture &tex) {
 	_dialogboxImage = std::move(loadTexture(&dialogboxTexID, tex, (256 / 16) * (256 / 16), 16, 16, GL_RGB16));
+}
+
+void ThemeTextures::loadLoadingImage(const Texture &tex) {
+	_loadingImage = std::move(loadTexture(&loadingTexID, tex, (256 / 16) * (256 / 16), 16, 16, GL_RGB16));
 }
 
 void ThemeTextures::loadBipsImage(const Texture &tex) {
@@ -439,7 +445,12 @@ void ThemeTextures::load3DSTheme() {
 	_boxFullTexture = std::make_unique<Texture>(TFN_GRF_BOX_FULL, TFN_FALLBACK_GRF_BOX_FULL);
 	_boxEmptyTexture = std::make_unique<Texture>(TFN_GRF_BOX_EMPTY, TFN_FALLBACK_GRF_BOX_EMPTY);
 	_folderTexture = std::make_unique<Texture>(TFN_GRF_FOLDER, TFN_FALLBACK_GRF_FOLDER);
-	_progressTexture = std::make_unique<Texture>(TFN_GRF_PROGRESS, TFN_FALLBACK_GRF_PROGRESS);
+	// A 32x256 progress_large sheet wins over progress, which stock builds read as 16x16 frames
+	if (access((TFN_GRF_PROGRESS_LARGE + ".grf").c_str(), F_OK) == 0) {
+		_progressTexture = std::make_unique<Texture>(TFN_GRF_PROGRESS_LARGE, TFN_GRF_PROGRESS, TFN_FALLBACK_GRF_PROGRESS);
+	} else {
+		_progressTexture = std::make_unique<Texture>(TFN_GRF_PROGRESS, TFN_FALLBACK_GRF_PROGRESS);
+	}
 
 	_smallCartTexture = std::make_unique<Texture>(TFN_GRF_SMALL_CART, TFN_FALLBACK_GRF_SMALL_CART);
 	_wirelessIconsTexture = std::make_unique<Texture>(TFN_GRF_WIRELESSICONS, TFN_FALLBACK_GRF_WIRELESSICONS);
@@ -460,6 +471,15 @@ void ThemeTextures::load3DSTheme() {
 	loadDialogboxImage(*_dialogBoxTexture);
 	loadProgressImage(*_progressTexture);
 	loadWirelessIcons(*_wirelessIconsTexture);
+
+	// Optional: a theme without grf/loading keeps the plain loading fill
+	if (access((TFN_GRF_LOADING + ".grf").c_str(), F_OK) == 0) {
+		_loadingTexture = std::make_unique<Texture>(TFN_GRF_LOADING, "");
+	}
+	if (_loadingTexture && _loadingTexture->texWidth() == 256 && _loadingTexture->texHeight() == 192 && _loadingTexture->paletteLength() > 0) {
+		loadLoadingImage(*_loadingTexture);
+	}
+	_loadingTexture.reset();
 }
 
 void ThemeTextures::loadDSiTheme() {
@@ -1140,7 +1160,8 @@ void ThemeTextures::drawBottomBg(int index) {
 
 void ThemeTextures::clearTopScreen() {
 	beginBgSubModify();
-	const u16 val = colorTable ? (colorTable[0x7FFF] | BIT(15)) : 0xFFFF;
+	const u16 fill = tc().darkLoading() ? 0 : 0x7FFF;
+	const u16 val = colorTable ? (colorTable[fill] | BIT(15)) : (fill | BIT(15));
 	toncset(_topGuiMask, 0, sizeof(_topGuiMask));
 	for (int i = 0; i < BG_BUFFER_PIXELCOUNT; i++) {
 		_bgSubBuffer[i] = val;

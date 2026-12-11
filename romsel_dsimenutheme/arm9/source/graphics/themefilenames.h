@@ -130,6 +130,8 @@
 #define TFN_GRF_LAUNCH_DOT          TFN_UI_DIRECTORY"/grf/launch_dot"
 #define TFN_GRF_MOVING_ARROW        TFN_UI_DIRECTORY"/grf/moving_arrow"
 #define TFN_GRF_PROGRESS            TFN_UI_DIRECTORY"/grf/progress"
+#define TFN_GRF_LOADING             TFN_UI_DIRECTORY"/grf/loading"
+#define TFN_GRF_PROGRESS_LARGE      TFN_UI_DIRECTORY"/grf/progress_large"
 #define TFN_GRF_SCROLL_WINDOW       TFN_UI_DIRECTORY"/grf/scroll_window"
 #define TFN_GRF_SMALL_CART          TFN_UI_DIRECTORY"/grf/small_cart"
 #define TFN_GRF_START_BORDER        TFN_UI_DIRECTORY"/grf/start_border"

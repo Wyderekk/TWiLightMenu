@@ -1,3 +1,32 @@
+# This fork
+
+A modified version of TWiLight Menu++ v27.25.1 (GPL-3.0). Changes, made in December 2026, are limited to the
+DSi/3DS theme launcher (`romsel_dsimenutheme`, built as `dsimenu.srldr`): a 3DS-style theme can design its
+loading screen. Everything below this section is the upstream README, unchanged.
+
+New, optional `theme.ini` keys under `[THEME]`; an absent key keeps the stock look:
+
+| key | meaning | stock |
+|---|---|---|
+| `LoadingTextY` | y of the "Now Loading..." style messages | 88 |
+| `ProgressIconRenderX`, `ProgressIconRenderY` | spinner position on the loading screen | 224, 152 |
+| `ProgressBarRenderX`, `ProgressBarRenderY` | progress bar position on the loading screen | 19, 157 |
+| `ProgressBarWidth`, `ProgressBarHeight` | progress bar size | 192, 5 |
+| `ProgressBarRound` | 1 = rounded ends | 0 |
+| `ProgressBarBackColor` | track colour, BGR555 with bit 15 | dark or light grey |
+
+New, optional theme files:
+
+- `grf/loading.grf`: a 256x192, 16-colour paletted GRF drawn over the whole bottom screen while loading.
+- `grf/progress_large.grf`: a 32x256 spinner (eight 32x32 frames) used instead of `grf/progress.grf`,
+  which stock builds keep reading.
+
+With `DarkLoading = 1` the top screen cleared for a loading step turns black instead of white.
+
+GitHub Actions (`.github/workflows/build-dsimenu.yml`) builds `dsimenu.srldr` with devkitARM 20241104, the
+toolchain upstream uses, and publishes it on the `dist` branch. Upstream's own workflows are removed from this
+fork because they need upstream's secrets.
+
 <p align="center">
  <img src="https://github.com/DS-Homebrew/TWiLightMenu/blob/master/logo.png"><br>
   <a href="https://gbatemp.net/threads/ds-i-3ds-twilight-menu-gui-for-ds-i-games-and-ds-i-menu-replacement.472200/">

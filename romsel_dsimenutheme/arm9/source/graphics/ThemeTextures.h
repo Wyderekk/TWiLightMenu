@@ -112,6 +112,7 @@ private:
 	void loadBubbleImage(const Texture& tex, int sprW, int sprH);
 	void loadProgressImage(const Texture& tex);
 	void loadDialogboxImage(const Texture& tex);
+	void loadLoadingImage(const Texture& tex);
 	void loadBipsImage(const Texture& tex);
 	void loadScrollwindowImage(const Texture& tex);
 	void loadButtonarrowImage(const Texture& tex);
@@ -153,6 +154,10 @@ public:
 	const glImage *bubbleImage() { return _bubbleImage.get(); }
 	const glImage *progressImage() { return _progressImage.get(); }
 	const glImage *dialogboxImage() { return _dialogboxImage.get(); }
+	// The theme's full-screen loading backdrop, or null when the theme has none
+	const glImage *loadingImage() { return _loadingImage.get(); }
+	// Side of one square progress frame: the sheet is one frame wide
+	int progressFrameSize() const { return _progressFrameSize; }
 	const glImage *bipsImage() { return _bipsImage.get(); }
 	const glImage *scrollwindowImage() { return _scrollwindowImage.get(); }
 	const glImage *buttonarrowImage() { return _buttonarrowImage.get(); }
@@ -270,6 +275,8 @@ private:
 
 	unique_ptr<glImage[]> _progressImage;
 	unique_ptr<glImage[]> _dialogboxImage;
+	unique_ptr<glImage[]> _loadingImage;
+	int _progressFrameSize = 16;
 	unique_ptr<glImage[]> _bipsImage;
 	unique_ptr<glImage[]> _scrollwindowImage;
 	unique_ptr<glImage[]> _buttonarrowImage;
@@ -295,6 +302,7 @@ private:
 	unique_ptr<Texture> _buttonArrowTexture;
 	unique_ptr<Texture> _cornerButtonTexture;
 	unique_ptr<Texture> _dialogBoxTexture;
+	unique_ptr<Texture> _loadingTexture;
 	unique_ptr<Texture> _folderTexture;
 	unique_ptr<Texture> _launchDotTexture;
 	unique_ptr<Texture> _movingArrowTexture;
@@ -381,6 +389,7 @@ private:
 
 	int progressTexID;
 	int dialogboxTexID;
+	int loadingTexID = 0;
 	int wirelessiconTexID;
 
 private:
