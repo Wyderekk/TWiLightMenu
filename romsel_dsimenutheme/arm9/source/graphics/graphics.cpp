@@ -173,7 +173,7 @@ float dbox_movespeed = 22;
 float dbox_Ypos = -192;
 int bottomScreenBrightness = 255;
 
-int bottomBgState = 0; // 0 = Uninitialized, 1 = No Bubble, 2 = bubble, 3 = moving.
+int bottomBgState = 0; // 0 = Uninitialized, 1 = No Bubble, 2 = bubble, 3 = moving, 4 = loading backdrop.
 int prevBottomBgState = 1;
 
 int vblankRefreshCounter = 0;
@@ -320,6 +320,20 @@ void bottomBgLoad(int drawBubble, bool init = false) {
 		tex().drawBatteryImageCached();
 		tex().drawProfileName();
 		prevBottomBgState = bottomBgState;
+	}
+}
+
+// While loading, the theme's backdrop replaces the bottom background (state 4), and the menu's comes back after
+static void showLoadingBg(bool show) {
+	static int menuBgState = 1;
+	if (!tex().hasLoadingBg()) return;
+	if (show && bottomBgState != 4) {
+		menuBgState = bottomBgState;
+		tex().drawLoadingBg();
+		bottomBgState = 4;
+	} else if (!show && bottomBgState == 4) {
+		bottomBgState = 0;
+		bottomBgLoad(menuBgState > 1 ? menuBgState - 1 : 0);
 	}
 }
 
@@ -817,6 +831,7 @@ void vBlankHandler() {
 	if (whiteScreenPrev != whiteScreen) {
 		whiteScreenPrev = whiteScreen;
 		updateFrame = true;
+		showLoadingBg(whiteScreen);
 	}
 
 	if (currentBgPrev != currentBg) {
@@ -1214,6 +1229,11 @@ void vBlankHandler() {
 
 		if (!invertedColors) {
 			glColor(RGB15(bg_R, bg_G, bg_B));
+		}
+
+		// The theme's loading backdrop is on the background under the 3D layer, which then holds only the progress
+		if (whiteScreen && tex().hasLoadingBg()) {
+			goto loadingProgress;
 		}
 
 		if (ms().theme == TWLSettings::EThemeHBL) {
@@ -1630,14 +1650,8 @@ void vBlankHandler() {
 			u16 fillColor = tc().darkLoading() ? RGB15(0, 0, 0) : RGB15(31, 31, 31);
 			if (colorTable) fillColor = colorTable[fillColor % 0x8000];
 			glBoxFilled(0, 0, 256, 192, fillColor);
-			if (const glImage *loading = tex().loadingImage()) {
-				for (int y = 0; y < 192 / 16; y++) {
-					for (int x = 0; x < 256 / 16; x++) {
-						glSprite(x * 16, y * 16, GL_FLIP_NONE, &loading[y * 16 + x]);
-					}
-				}
-			}
 		}
+	loadingProgress:
 		if (showProgressIcon && ms().theme != TWLSettings::EThemeSaturn) {
 			const int frame = tex().progressFrameSize();
 			int iconX = ms().rtl() ? 16 : 256 - 16 - frame;

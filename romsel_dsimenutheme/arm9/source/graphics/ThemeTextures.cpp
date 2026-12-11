@@ -120,10 +120,6 @@ void ThemeTextures::loadDialogboxImage(const Texture &tex) {
 	_dialogboxImage = std::move(loadTexture(&dialogboxTexID, tex, (256 / 16) * (256 / 16), 16, 16, GL_RGB16));
 }
 
-void ThemeTextures::loadLoadingImage(const Texture &tex) {
-	_loadingImage = std::move(loadTexture(&loadingTexID, tex, (256 / 16) * (256 / 16), 16, 16, GL_RGB16));
-}
-
 void ThemeTextures::loadBipsImage(const Texture &tex) {
 	_bipsImage = std::move(loadTexture(&bipsTexID, tex, (8 / 8) * (32 / 8), 8, 8, GL_RGB16));
 }
@@ -472,14 +468,14 @@ void ThemeTextures::load3DSTheme() {
 	loadProgressImage(*_progressTexture);
 	loadWirelessIcons(*_wirelessIconsTexture);
 
-	// Optional: a theme without grf/loading keeps the plain loading fill
+	// Optional: a theme without grf/loading keeps the plain loading fill. The backdrop is
+	// kept in RAM and drawn on the bottom background, as texture VRAM has no room for it.
 	if (access((TFN_GRF_LOADING + ".grf").c_str(), F_OK) == 0) {
 		_loadingTexture = std::make_unique<Texture>(TFN_GRF_LOADING, "");
+		if (_loadingTexture->texWidth() != 256 || _loadingTexture->texHeight() != 192) {
+			_loadingTexture.reset();
+		}
 	}
-	if (_loadingTexture && _loadingTexture->texWidth() == 256 && _loadingTexture->texHeight() == 192 && _loadingTexture->paletteLength() > 0) {
-		loadLoadingImage(*_loadingTexture);
-	}
-	_loadingTexture.reset();
 }
 
 void ThemeTextures::loadDSiTheme() {
@@ -1140,6 +1136,13 @@ void ThemeTextures::drawTopBg() {
 		tonccpy((u8*)_bgSubBuffer2, (u8*)_bgSubBuffer, 0x18000);
 	}
 	commitBgSubModify();
+}
+
+void ThemeTextures::drawLoadingBg() {
+	if (!_loadingTexture) return;
+	beginBgMainModify();
+	_loadingTexture->copy(_bgMainBuffer, false);
+	commitBgMainModify();
 }
 
 void ThemeTextures::drawBottomBg(int index) {

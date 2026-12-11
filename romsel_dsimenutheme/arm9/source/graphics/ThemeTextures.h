@@ -112,7 +112,6 @@ private:
 	void loadBubbleImage(const Texture& tex, int sprW, int sprH);
 	void loadProgressImage(const Texture& tex);
 	void loadDialogboxImage(const Texture& tex);
-	void loadLoadingImage(const Texture& tex);
 	void loadBipsImage(const Texture& tex);
 	void loadScrollwindowImage(const Texture& tex);
 	void loadButtonarrowImage(const Texture& tex);
@@ -154,8 +153,9 @@ public:
 	const glImage *bubbleImage() { return _bubbleImage.get(); }
 	const glImage *progressImage() { return _progressImage.get(); }
 	const glImage *dialogboxImage() { return _dialogboxImage.get(); }
-	// The theme's full-screen loading backdrop, or null when the theme has none
-	const glImage *loadingImage() { return _loadingImage.get(); }
+	// Whether the theme has a full-screen loading backdrop, which drawLoadingBg puts on the bottom background
+	bool hasLoadingBg() const { return _loadingTexture != nullptr; }
+	void drawLoadingBg();
 	// Side of one square progress frame: the sheet is one frame wide
 	int progressFrameSize() const { return _progressFrameSize; }
 	const glImage *bipsImage() { return _bipsImage.get(); }
@@ -275,7 +275,6 @@ private:
 
 	unique_ptr<glImage[]> _progressImage;
 	unique_ptr<glImage[]> _dialogboxImage;
-	unique_ptr<glImage[]> _loadingImage;
 	int _progressFrameSize = 16;
 	unique_ptr<glImage[]> _bipsImage;
 	unique_ptr<glImage[]> _scrollwindowImage;
@@ -389,7 +388,6 @@ private:
 
 	int progressTexID;
 	int dialogboxTexID;
-	int loadingTexID = 0;
 	int wirelessiconTexID;
 
 private:
